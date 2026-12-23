@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head>
+<!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk change review</title>
+<meta name="description" content="Review thousands of AI-proposed bookkeeping changes at once: clear groups in one tap, odd rows one at a time, with undo.">
+<link rel="stylesheet" href="./page.css">
+</head><body>
+<!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/bulk-change-review">Code on GitHub</a></header><!-- /demo-chrome -->
+
+<main>
+<div class="head">
+<h1>Bulk change review</h1>
+<p class="lead">Claude sorted 2,410 farm purchases in one go. Approve the clear groups in one tap, decide the odd rows one at a time, and watch what each choice does to profit.</p>
+</div>
+<div id="app" style="min-height:690px"></div>
+<div class="layout">
+<div class="content">
+<h2 id="checks">How rows get pulled out</h2>
+<p>Claude proposed a category and a part of the farm for 2,410 purchases. Nobody reads 2,410 rows with care, so the app sorts the proposal into two piles. Rows that pass every check join a group of rows like them. Rows that fail any check are pulled out, with the reason in plain words. That leaves 34 groups and 176 odd rows, or 210 decisions.</p>
+<p>The checks are ordinary code and run after Claude has finished. A row is pulled out when:</p>
+<ul>
+<li>it changes something the owner already sorted, or an amount or a date (0 rows in this proposal);</li>
+<li>Claude said it was unsure (102 rows);</li>
+<li>the bank's record of what the merchant sells doesn't fit the category (73 rows). Claude never sees that record, so it works as a second opinion;</li>
+<li>the owner sorted that vendor differently in January (47 rows);</li>
+<li>it is more than 10 times that vendor's usual purchase, and over $1,000 (45 rows);</li>
+<li>at least four in five of the vendor's other purchases went somewhere else (34 rows);</li>
+<li>it was bought on a card meant for another part of the farm, or on the family's card (18 rows);</li>
+<li>it cost more than $2,500 and may be equipment instead of an expense (9 rows);</li>
+<li>the words on the receipt point to another category (2 rows).</li>
+</ul>
+<p>Some rows fail more than one check, so these add up to more than 176. The three rows shown first in each group are the ones least like the rest of it.</p>
+
+<h2 id="slips">What slips through</h2>
+<p>Grouping is only safe if mistakes don't hide in the groups. To measure that, a script took the clear groups, planted one kind of mistake in them, ran the checks again and looked at where the mistake ended up. It did this 200 times for each kind.</p>
+<div id="measured"></div>
+<p>When the app knows how the owner sorted January and what each card is for, 1 of 1,800 planted mistakes got through without being pulled out or shown first. Take that knowledge away and one kind becomes invisible. A purchase tagged to the wrong part of the farm was never pulled out, and 150 of 200 got through, because nothing else in a bank record says whether a bag of feed was for cattle or for the whole farm. <b>A short note from the owner about each card does more for this review than another check would.</b></p>
+<p>A mistake across a whole vendor counts as pulled out once any of its rows is. Usually most of the rows come with it, but not all: 2,579 of 30,477 wrong rows stayed in groups even when the app knew the farm. An odd row like that means the rest of the vendor needs a look too.</p>
+
+<h2 id="claude">What Claude did</h2>
+<p>Claude Opus 5.6 read the owner's notes, the 250 purchases the owner sorted by hand for January, and the other 2,410 purchases. It answered every row on the first try. The job ran three separate times, for $4.93 in total. The three runs disagreed on 10 rows, and the checks had already pulled out all 10.</p>
+
+<h2 id="limits">What it can't do yet</h2>
+<ul>
+<li>No farm owner has used it. The owner, the cards and the January choices are made up, and the made-up owner is more consistent than a real one would be.</li>
+<li>The same person wrote the checks and the planted mistakes. Real mistakes will include kinds that nobody planted.</li>
+<li>There is no answer key, so the page doesn't say how often Claude was right. It says which rows deserve a person's time.</li>
+<li>Decisions stay in this browser tab. Nothing is written to an accounting system.</li>
+<li>The merchant and receipt-word lists were written for the vendors in this data. A shop or a trucking company would need its own.</li>
+</ul>
+</div>
+<aside class="side">
+<nav aria-label="On this page"><a href="#app">Review the changes</a><a href="#checks">How rows get pulled out</a><a href="#slips">What slips through</a><a href="#claude">What Claude did</a><a href="#limits">What it can't do yet</a></nav>
+<div><h3>Data</h3><p>The dates, vendors, amounts and receipt items are real purchase card records from one Oklahoma state agency for 2018, published by the state for fiscal years <a href="https://catalog.data.gov/dataset/purchase-card-pcard-fiscal-year-2018">2018</a> and <a href="https://catalog.data.gov/dataset/purchase-card-pcard-fiscal-year-2019">2019</a>. November is missing because the state's November file repeats December.</p><p>The farm, its owner, the four cards, the January choices and the income are made up. Cardholder names were removed. This is not tax advice.</p></div>
+<div><h3>Run it yourself</h3><p>The proposal is saved in the repo, so no key is needed.</p><pre>npm ci
+npm test
+npm run measure
+npm run dev</pre></div>
+<div><a class="pill" href="https://github.com/pg2342-hub/bulk-change-review">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script type="module" src="./main.tsx"></script>
+<!-- demo-chrome --><footer class="demo-foot"><span>A working build by <a href="https://pranavgudise.dev/">Pranav Gudise</a>. Synthetic or public data only.</span><a href="https://github.com/pg2342-hub/bulk-change-review">github.com/pg2342-hub/bulk-change-review</a></footer><!-- /demo-chrome -->
+</body></html>

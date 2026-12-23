@@ -2,12 +2,13 @@
 import { CATEGORY_NAMES, ENTERPRISES, type Category, type Enterprise, type Purchase } from "./books";
 import type { Change } from "./review";
 
-export type Kind = "anyCategory" | "nearCategory" | "wrongPart" | "wholeVendor" | "familyAsFarm" | "farmAsFamily" | "amount" | "january";
+export type Kind = "anyCategory" | "nearCategory" | "wrongPart" | "wholeVendor" | "halfVendor" | "familyAsFarm" | "farmAsFamily" | "amount" | "january";
 export const KINDS: Record<Kind, string> = {
   anyCategory: "One purchase in a random wrong category",
   nearCategory: "One purchase in an easily confused category",
   wrongPart: "One purchase tagged to the wrong part of the farm",
   wholeVendor: "Every purchase from one vendor in the same wrong category",
+  halfVendor: "Half of one vendor's purchases in the same wrong category",
   familyAsFarm: "Family spending counted as a farm expense",
   farmAsFamily: "A farm expense marked as personal",
   amount: "A changed amount",
@@ -48,7 +49,8 @@ export function plant(kind: Kind, purchases: Map<string, Purchase>, plan: Change
   if (kind === "farmAsFamily") return change(id, { category: personal });
   if (kind === "amount") { const a = purchases.get(id)!.amount; return change(id, { amount: Math.round(a * 1000) / 100 }); }
   const vendor = purchases.get(id)!.vendor, to = pick(CATEGORY_NAMES.filter((k) => k !== c.category && k !== personal));
-  const wrong = plan.filter((x) => purchases.get(x.id)!.vendor === vendor && x.category === c.category).map((x) => x.id);
+  const wrong = plan.filter((x) => purchases.get(x.id)!.vendor === vendor && x.category === c.category).map((x) => x.id).filter(() => kind === "wholeVendor" || rnd() < 0.5);
+  if (!wrong.length) return null;
   const set = new Set(wrong);
   return { plan: plan.map((x) => (set.has(x.id) ? { ...x, category: to } : x)), wrong };
 }

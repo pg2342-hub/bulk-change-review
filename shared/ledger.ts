@@ -1,5 +1,5 @@
 // Every decision is an entry in a list. The books are always the starting books plus those entries, so undo is
-// removing the last entry, and nothing is ever overwritten.
+// removing one entry, and nothing is ever overwritten.
 import type { Books, Place } from "./books";
 
 export type Entry = { label: string; places: Record<string, Place>; done: string[] };

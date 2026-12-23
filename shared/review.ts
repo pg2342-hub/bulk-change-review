@@ -66,8 +66,8 @@ function tally<T extends string>(items: T[]): Map<T, number> {
 const median = (a: number[]) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[s.length >> 1] : 0; };
 const push = <K, V2>(m: Map<K, V2[]>, k: K, v: V2) => { const a = m.get(k); if (a) a.push(v); else m.set(k, [v]); };
 
-/** `before` holds what the owner already sorted. `asked` says which rows the request covers. */
-export function review(purchases: Purchase[], before: Books, changes: Change[], asked: (p: Purchase) => boolean): Review {
+/** `before` holds what the owner already sorted. `asked` says which rows the request covers. `cardRule` is whether the owner told us what each card is for. */
+export function review(purchases: Purchase[], before: Books, changes: Change[], asked: (p: Purchase) => boolean, cardRule = true): Review {
   const byId = new Map(purchases.map((p) => [p.id, p]));
   const vendorRows = new Map<string, Change[]>(), vendorSizes = new Map<string, number[]>(), january = new Map<string, Category[]>();
   for (const p of purchases) {
@@ -99,15 +99,15 @@ export function review(purchases: Purchase[], before: Books, changes: Change[], 
     if (n >= 4 && top !== c.category && count / n >= 0.8) say("vendor", `${count} of the other ${n} ${p.vendor} purchases go to ${top}.`);
 
     const types = MERCHANT[p.merchantType];
-    if (types && !types.includes(c.category) && !(c.category === P && p.card === "House card")) say("merchant", `The bank lists this merchant as "${plainType(p.merchantType)}", which rarely means ${c.category === P ? "personal spending" : c.category.toLowerCase()}.`);
+    if (types && !types.includes(c.category) && !(cardRule && c.category === P && p.card === "House card")) say("merchant", `The bank lists this merchant as "${plainType(p.merchantType)}", which rarely means ${c.category === P ? "personal spending" : c.category.toLowerCase()}.`);
 
     const word = p.item && WORDS.find(([re]) => re.test(p.item));
     if (word && !word[1].includes(c.category)) say("item", `The receipt says "${p.item}", which sounds like ${word[1][0].toLowerCase()}.`);
 
-    const tag = cardEnterprise(p);
+    const tag = cardRule && cardEnterprise(p);
     if (tag && isExpense(c.category) && tag !== c.enterprise) say("card", `It was bought on the ${p.card.toLowerCase()} in ${monthName(p.date)}, which points to ${tag.toLowerCase()} and not ${c.enterprise.toLowerCase()}.`);
-    if (p.card === "House card" && isExpense(c.category)) say("card", "It was bought on the house card, so it may be family spending.");
-    if (p.card !== "House card" && c.category === P) say("card", `It was bought on the ${p.card.toLowerCase()}, so it may be a farm purchase.`);
+    if (cardRule && p.card === "House card" && isExpense(c.category)) say("card", "It was bought on the house card, so it may be family spending.");
+    if (cardRule && p.card !== "House card" && c.category === P) say("card", `It was bought on the ${p.card.toLowerCase()}, so it may be a farm purchase.`);
 
     const usual = usualSize.get(p.vendor)!;
     if (Math.abs(p.amount) > 1000 && Math.abs(p.amount) > 10 * usual) say("size", `It's ${Math.round(Math.abs(p.amount) / usual)} times a typical ${p.vendor} purchase (${money(usual)}).`);

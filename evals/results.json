@@ -1,0 +1,168 @@
+{
+ "proposed": 2410,
+ "groups": 34,
+ "inGroups": 2234,
+ "odd": 176,
+ "notAnswered": 0,
+ "decisions": 210,
+ "reasons": {
+  "unsure": 102,
+  "january": 47,
+  "vendor": 34,
+  "merchant": 73,
+  "card": 18,
+  "size": 45,
+  "equipment": 9,
+  "item": 2
+ },
+ "planted": {
+  "anyCategory": {
+   "tries": 200,
+   "caught": 199,
+   "shown": 1,
+   "slipped": 0,
+   "wrongRows": 200,
+   "wrongRowsLeftInGroups": 1
+  },
+  "nearCategory": {
+   "tries": 200,
+   "caught": 197,
+   "shown": 3,
+   "slipped": 0,
+   "wrongRows": 200,
+   "wrongRowsLeftInGroups": 3
+  },
+  "wrongPart": {
+   "tries": 200,
+   "caught": 200,
+   "shown": 0,
+   "slipped": 0,
+   "wrongRows": 200,
+   "wrongRowsLeftInGroups": 0
+  },
+  "wholeVendor": {
+   "tries": 200,
+   "caught": 189,
+   "shown": 10,
+   "slipped": 1,
+   "wrongRows": 30477,
+   "wrongRowsLeftInGroups": 2579
+  },
+  "halfVendor": {
+   "tries": 200,
+   "caught": 193,
+   "shown": 7,
+   "slipped": 0,
+   "wrongRows": 14261,
+   "wrongRowsLeftInGroups": 1113
+  },
+  "familyAsFarm": {
+   "tries": 200,
+   "caught": 200,
+   "shown": 0,
+   "slipped": 0,
+   "wrongRows": 200,
+   "wrongRowsLeftInGroups": 0
+  },
+  "farmAsFamily": {
+   "tries": 200,
+   "caught": 200,
+   "shown": 0,
+   "slipped": 0,
+   "wrongRows": 200,
+   "wrongRowsLeftInGroups": 0
+  },
+  "amount": {
+   "tries": 200,
+   "caught": 200,
+   "shown": 0,
+   "slipped": 0,
+   "wrongRows": 200,
+   "wrongRowsLeftInGroups": 0
+  },
+  "january": {
+   "tries": 200,
+   "caught": 200,
+   "shown": 0,
+   "slipped": 0,
+   "wrongRows": 200,
+   "wrongRowsLeftInGroups": 0
+  }
+ },
+ "plantedNoHistory": {
+  "anyCategory": {
+   "tries": 200,
+   "caught": 197,
+   "shown": 3,
+   "slipped": 0,
+   "wrongRows": 200,
+   "wrongRowsLeftInGroups": 3
+  },
+  "nearCategory": {
+   "tries": 200,
+   "caught": 194,
+   "shown": 6,
+   "slipped": 0,
+   "wrongRows": 200,
+   "wrongRowsLeftInGroups": 6
+  },
+  "wrongPart": {
+   "tries": 200,
+   "caught": 0,
+   "shown": 50,
+   "slipped": 150,
+   "wrongRows": 200,
+   "wrongRowsLeftInGroups": 200
+  },
+  "wholeVendor": {
+   "tries": 200,
+   "caught": 178,
+   "shown": 16,
+   "slipped": 6,
+   "wrongRows": 24935,
+   "wrongRowsLeftInGroups": 7186
+  },
+  "halfVendor": {
+   "tries": 200,
+   "caught": 182,
+   "shown": 18,
+   "slipped": 0,
+   "wrongRows": 12251,
+   "wrongRowsLeftInGroups": 2586
+  },
+  "familyAsFarm": {
+   "tries": 200,
+   "caught": 200,
+   "shown": 0,
+   "slipped": 0,
+   "wrongRows": 200,
+   "wrongRowsLeftInGroups": 0
+  },
+  "farmAsFamily": {
+   "tries": 200,
+   "caught": 199,
+   "shown": 1,
+   "slipped": 0,
+   "wrongRows": 200,
+   "wrongRowsLeftInGroups": 1
+  },
+  "amount": {
+   "tries": 200,
+   "caught": 200,
+   "shown": 0,
+   "slipped": 0,
+   "wrongRows": 200,
+   "wrongRowsLeftInGroups": 0
+  }
+ },
+ "claudeDisagreedWithItself": {
+  "rows": 10,
+  "pulledOut": 10,
+  "leftInGroups": 0,
+  "categoryRows": 10,
+  "categoryPulledOut": 10
+ },
+ "model": "claude-opus-5-6",
+ "proposalRuns": 3,
+ "costUsd": 4.93
+}
