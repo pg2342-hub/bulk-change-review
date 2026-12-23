@@ -9,7 +9,7 @@ export function Profit({ now, next }: { now: P; next?: P }) {
   const move = next ? next.total - now.total : 0;
   return <section className="profit" aria-label="Profit by part of the farm">
     <div className="ptotal"><h3>Profit for the year</h3><b>{whole(now.total)}</b>
-      <p className="sub">{Math.abs(move) >= 0.5 ? `The selected change would make it ${whole(next!.total)}.` : next ? "The selected change moves money between parts of the farm and leaves this total alone." : "Personal purchases and equipment don't count as this year's expenses."}</p></div>
+      <p className="sub">{Math.abs(move) >= 0.5 ? `The selected change would make it ${whole(next!.total)}.` : next ? "The selected change is still a farm expense, so this total stays the same." : "Personal purchases and equipment don't count as this year's expenses."}</p></div>
     <div className="bars">{rows.map((r) => { const profit = r.income - r.spent, after = r.after ?? r.spent, lo = Math.max(0, Math.min(r.spent, after)), hi = Math.max(r.spent, after); return (
       <div className="bar" key={r.name}><span>{r.name}</span>
         <div className="track">{r.income > 0 && <i className="income" style={{ width: `${(100 * r.income) / MAX}%` }} />}<i className="spent" style={{ width: `${(100 * lo) / MAX}%` }} /><i className="ghost" style={{ left: `${(100 * lo) / MAX}%`, width: `${(100 * (hi - lo)) / MAX}%` }} /></div>

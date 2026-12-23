@@ -31,6 +31,7 @@
 .none{padding:16px 10px;color:var(--ink-2);font-size:14px}
 .try[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .detail{padding:16px 24px 18px;background:var(--paper);min-width:0;max-height:420px;overflow-y:auto}
+.detail h3:focus{outline:none}
 .detail h3{margin:0;font:300 24px/1.2 var(--serif)}
 .detail h4{margin:14px 0 2px;font-size:15px}
 .sub{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--ink-2)}

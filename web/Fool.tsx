@@ -10,8 +10,8 @@ type Result = { caught: string[] | null; shown: boolean; size: number; place: st
 export function Fool({ purchases, byId, before, changes, done, base, onClose }: { purchases: Purchase[]; byId: Map<string, Purchase>; before: Books; changes: Change[]; done: Set<string>; base: Review; onClose: () => void }) {
   const pool = useMemo(() => base.groups.flatMap((g) => g.ids).filter((id) => !done.has(id)), [base, done]);
   const all = pool.length ? pool : base.groups.flatMap((g) => g.ids);
-  const [n, setN] = useState(() => Math.floor(all.length / 3));
-  const id = all[n % all.length], p = byId.get(id)!, was = changes.find((c) => c.id === id)!;
+  const [id, setId] = useState(() => all[Math.floor(all.length / 3)]);
+  const p = byId.get(id)!, was = changes.find((c) => c.id === id)!;
   const [category, setCategory] = useState<Category>(was.category);
   const [enterprise, setEnterprise] = useState<Enterprise>(was.enterprise);
   const [result, setResult] = useState<Result | null>(null);
@@ -21,8 +21,8 @@ export function Fool({ purchases, byId, before, changes, done, base, onClose }: 
   const same = category === was.category && enterprise === was.enterprise;
 
   const next = () => {
-    const i = Math.floor(Math.random() * all.length), c = changes.find((x) => x.id === all[i])!;
-    setN(i); setCategory(c.category); setEnterprise(c.enterprise); setResult(null);
+    const to = all[Math.floor(Math.random() * all.length)], c = changes.find((x) => x.id === to)!;
+    setId(to); setCategory(c.category); setEnterprise(c.enterprise); setResult(null);
   };
   const plant = () => {
     const r = review(purchases, before, changes.map((c) => (c.id === id ? { ...c, category, enterprise } : c)), asked);

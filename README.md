@@ -25,6 +25,10 @@ Claude Opus 5.6 sorted 2,410 real purchases into tax categories and parts of a m
 | Yes (9 kinds, 1,800 tries) | 1,778 | 21 | 1 |
 | No (8 kinds, 1,600 tries) | 1,350 | 94 | 156 |
 
+Five of the nine kinds break a fixed rule when the app knows the farm, so they are always pulled out: a changed amount, a changed January row, a wrong part of the farm, and family and farm spending swapped either way. The other four put purchases in a wrong category, and they are the harder test: 1 of 800 got through.
+
+The "No" row takes January and the cards away from the checks only. Claude's proposal is the same in both.
+
 150 of those 156 are purchases tagged to the wrong part of the farm. Nothing in a bank record can catch that unless the owner has said what each card is for.
 
 A mistake across a whole vendor counts as pulled out once any of its rows is, and some of its rows can stay in groups. `evals/results.json` has the row counts.
@@ -50,7 +54,7 @@ The proposal is saved in `data/plan.json`, so none of this needs a key. To ask C
 
 ## Data
 
-`data/purchases.json` has 2,660 purchases from one Oklahoma state agency in 2018, taken from the state's purchase card records for fiscal years [2018](https://catalog.data.gov/dataset/purchase-card-pcard-fiscal-year-2018) and [2019](https://catalog.data.gov/dataset/purchase-card-pcard-fiscal-year-2019). Dates, vendors, amounts and receipt items are real. Cardholder names were removed. November is missing because the state's November file repeats December.
+`data/purchases.json` has 2,660 purchases from one Oklahoma state agency in 2018, taken from the state's purchase card records for fiscal years [2018](https://catalog.data.gov/dataset/purchase-card-pcard-fiscal-year-2018) and [2019](https://catalog.data.gov/dataset/purchase-card-pcard-fiscal-year-2019). It is a sample: `scripts/extract.ts` keeps 71 vendors a farm might use, caps how many purchases each one adds, and tidies vendor names and receipt text. Dates and amounts are unchanged. Cardholder names were removed. Almost all of November is missing because the state's November file repeats December.
 
 The farm, its owner, the four cards, the January choices and the income are made up.
 

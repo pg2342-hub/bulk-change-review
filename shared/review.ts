@@ -6,7 +6,7 @@ import { cardEnterprise } from "./owner";
 
 export type Change = { id: string; category: Category; enterprise: Enterprise; note?: string; unsure?: boolean; amount?: number; date?: string };
 export type Reason = { check: Check; text: string };
-export type Check = "touches" | "unsure" | "equipment" | "january" | "vendor" | "merchant" | "item" | "card" | "size";
+export type Check = "touches" | "unsure" | "equipment" | "january" | "vendor" | "merchant" | "item" | "card" | "size" | "pulled";
 export type Odd = { id: string; reasons: Reason[] };
 export type Group = { key: string; category: Category; enterprise: Enterprise; ids: string[]; look: string[] };
 export type Review = { groups: Group[]; odd: Odd[]; untouched: string[] };
